@@ -1,0 +1,157 @@
+/* --- TEMEL AYARLAR --- */
+:root {
+  --primary: #4f46e5;
+  --accent: #22c55e;
+  --dark-bg: #020617;
+  --card-bg: rgba(20, 25, 40, 0.7);
+  --glow: 0 0 20px rgba(79, 70, 229, 0.5);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--dark-bg);
+  /* Arka plan deseni */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(34, 197, 94, 0.1) 0%, transparent 40%);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* --- HEADER & NAV --- */
+header {
+  position: fixed;
+  top: 0; width: 100%;
+  background: rgba(2, 6, 23, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+header .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+nav ul { display: flex; gap: 30px; }
+nav a { font-weight: 500; transition: 0.3s; }
+nav a:hover { color: var(--primary); text-shadow: var(--glow); }
+
+/* --- HERO --- */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+#typewriter {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #fff, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.subtitle { color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem; }
+
+.social-links { display: flex; gap: 20px; }
+.social-links a {
+  font-size: 1.5rem;
+  width: 50px; height: 50px;
+  border: 1px solid rgba(255,255,255,0.1);
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+.social-links a:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: var(--glow);
+  transform: translateY(-5px);
+}
+
+/* --- SECTIONS --- */
+section { padding: 80px 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  text-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+
+/* --- ABOUT & TECH --- */
+.about-content, .tech-content {
+  background: rgba(255,255,255,0.03);
+  padding: 40px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-sizing: border-box;
+}
+
+/* --- SKILLS --- */
+.skills-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+.skill-link {
+  padding: 10px 24px;
+  background: rgba(79, 70, 229, 0.1);
+  border: 1px solid rgba(79, 70, 229, 0.3);
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  border-radius: 30px;
+  color: #c7d2fe;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+/* --- CONTACT --- */
+.contact-info { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+.contact-item {
+  width: 150px; padding: 20px;
+  text-align: center;
+  background: rgba(255,255,255,0.03);
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: 0.3s;
+  box-sizing: border-box;
+  display: block;
+}
+.contact-item i { font-size: 2rem; color: var(--primary); margin-bottom: 10px; display: block; }
+.contact-item:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+/* --- FOOTER --- */
+footer { padding: 40px; text-align: center; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05); }
+
+/* --- RESPONSIVE --- */
+.menu-toggle { display: none; }
+
+@media (max-width: 768px) {
+  header nav { display: none; } 
+  .hero h1 { font-size: 2rem; }
+  h2 { font-size: 2rem; }
+}
